@@ -163,7 +163,7 @@ For each day:
 - `delta = E − S − 0.5`: so 15 min exercise with ≤30 min scrolling is neutral
 - `brain_size[t] = clamp(brain_size[t−1] + 3 × delta, 50, 150)`, starting at 100
 
-Examples: a perfect day (30+ min exercise, ≤30 min scroll) gives **+2.25**. No exercise plus 2.5 h scrolling gives **−6.0**. The brain changes over days and weeks, not hour by hour, so one bad day can't destroy it.
+Examples: a perfect day (30+ min exercise, ≤30 min scroll) gives **+2.25**. No exercise plus 2 h scrolling gives **−6.0** (the cap, at 2.5 h+, gives −7.5). The brain changes over days and weeks, not hour by hour, so one bad day can't destroy it.
 
 Today's value is shown as a **live preview** (provisional) and is finalised at midnight. No cron is needed: summaries are computed lazily on read for any completed day that's missing.
 
