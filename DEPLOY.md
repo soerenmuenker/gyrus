@@ -37,7 +37,7 @@ phone ── https://<your-host> ── Cloudflare ══ tunnel ══ cloudfla
    python3 -c "import secrets;print(secrets.token_urlsafe(32))"   # run twice: API_TOKEN and SESSION_SECRET
    make hash-password                                              # prompts, prints APP_PASSWORD_HASH
    ```
-   Fill the three values into `deploy/.env` (leave `DEV_MODE=0`) and keep a copy in your password manager. Put the Pi's address in `deploy/pi.env` as `PI_HOST=<user>@<pi-address>`.
+   Fill the three values into `deploy/.env` (leave `DEV_MODE=0`). If another app on the Pi already uses port 8000, set `GYRUS_PORT` to a free port; it only affects access from the Pi itself, since the tunnel talks to the app over the compose network and keep a copy in your password manager. Put the Pi's address in `deploy/pi.env` as `PI_HOST=<user>@<pi-address>`.
 4. **Tunnel**, on the Pi, in `~/gyrus`. The identity goes to `./cloudflared/`; the commands run as root and mount `/root/.cloudflared` for the reasons given in `docker-compose.override.example.yml`:
    ```bash
    mkdir -p cloudflared

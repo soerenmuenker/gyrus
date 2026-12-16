@@ -4,6 +4,8 @@ services:
     env_file: .env
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8000:8000"
+      # Host port only for access on the Pi itself; cloudflared reaches the app over the
+      # compose network. Set GYRUS_PORT in .env if 8000 is taken (e.g. by another app).
+      - "127.0.0.1:${GYRUS_PORT:-8000}:8000"
     volumes:
       - ./data:/data
