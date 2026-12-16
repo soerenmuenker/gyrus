@@ -25,7 +25,7 @@ Self-hosted single-user web app: a brain that grows with exercise (Apple Health,
 
 ## Public repo
 - This repo is public. Never write real hostnames, tokens, passwords, IPs or personal data into tracked files, commits or docs. Use placeholders like `<your-host>` and `<API_TOKEN>`.
-- Personal deployment files (`.env`, `docker-compose.override.yml`, `deploy/`, `config.local.toml`) and all data (`data/`, `*.db`, `backups/`) are gitignored. Add committed `*.example` templates instead.
+- Personal deployment files (`.env`, `cloudflared/`, `docker-compose.override.yml`, `deploy/`, `config.local.toml`) and all data (`data/`, `*.db`, `backups/`) are gitignored. Add committed `*.example` templates instead.
 - Don't read or edit `.env` or `deploy/`.
 
 ## Testing the UI

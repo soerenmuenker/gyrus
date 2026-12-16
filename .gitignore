@@ -3,6 +3,8 @@
 .env.*
 !.env.example
 docker-compose.override.yml
+# Cloudflare tunnel identity + config (cert, credentials, hostname), created on the Pi
+cloudflared/
 # personal deploy files on the Mac (.env, compose override, pi.env)
 deploy/
 # optional personal scoring overrides

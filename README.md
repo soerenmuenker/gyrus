@@ -22,3 +22,5 @@ curl https://<your-host>/api/brain -H "Authorization: Bearer <API_TOKEN>"
 ```
 
 Without a token the API returns 401. The app refuses to start without `API_TOKEN`, `APP_PASSWORD_HASH` and `SESSION_SECRET` unless `DEV_MODE=1`.
+
+Deployment to a Raspberry Pi behind a Cloudflare tunnel: see `DEPLOY.md`.

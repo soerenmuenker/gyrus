@@ -1,10 +1,18 @@
-# Copy to deploy/docker-compose.override.yml (private). Adds the Cloudflare Tunnel.
+# Private override: copy to docker-compose.override.yml on the Pi (or to deploy/ on the Mac,
+# so `make deploy` syncs it). Docker Compose merges it into docker-compose.yml automatically.
+#
+# Adds a Cloudflare named tunnel, same setup as PitStop. The tunnel identity (cert.pem,
+# <TUNNEL-ID>.json) and config.yml (which holds the public hostname) live in ./cloudflared/
+# on the Pi. That folder is gitignored and as sensitive as an API key. See DEPLOY.md.
 services:
   cloudflared:
     image: cloudflare/cloudflared:latest
-    command: tunnel run
-    environment:
-      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
     restart: unless-stopped
+    command: tunnel run
+    # cloudflared finds its home via the user database, not $HOME; running as root makes
+    # that /root and lets it read the bind mount whatever uid owns ./cloudflared.
+    user: root
+    volumes:
+      - ./cloudflared:/root/.cloudflared
     depends_on:
       - app

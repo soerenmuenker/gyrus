@@ -1,0 +1,8 @@
+# Copy to cloudflared/config.yml on the Pi and fill in the placeholders.
+# The real hostname goes only into that gitignored file, never into tracked files.
+tunnel: <TUNNEL-ID>
+credentials-file: /root/.cloudflared/<TUNNEL-ID>.json
+ingress:
+  - hostname: <your-host>
+    service: http://app:8000
+  - service: http_status:404

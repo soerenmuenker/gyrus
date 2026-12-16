@@ -1,0 +1,17 @@
+# Secrets, data and dev files never belong in the image.
+.env
+.env.*
+data/
+*.db
+backups/
+deploy/
+cloudflared/
+docker-compose.override.yml
+config.local.toml
+screenshots/
+tests/
+.venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
