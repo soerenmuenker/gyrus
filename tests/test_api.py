@@ -144,3 +144,11 @@ def test_dev_flag_only_injected_in_dev_mode(logged_in, make_client):
 def test_pwa_assets_are_public(client):
     for p in ("/static/manifest.webmanifest", "/static/icon.svg", "/static/icon-180.png", "/static/app.js", "/static/app.css"):
         assert client.get(p).status_code == 200, p
+
+
+def test_shortcut_style_payloads(client):
+    # Shortcuts' JSON bodies often turn numbers into strings
+    r = client.post("/api/exercise", json={"date": "2026-06-10", "minutes": "42.4"}, headers=BEARER)
+    assert r.status_code == 200 and r.json()["minutes"] == 42
+    r = client.post("/api/app-event", content='{"event":"open"}', headers={**BEARER, "Content-Type": "application/json"})
+    assert r.status_code == 200
