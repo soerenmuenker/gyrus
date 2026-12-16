@@ -10,13 +10,13 @@ test:
 	$(PY) -m pytest
 
 run:
-	DEV_MODE=1 $(PY) -m uvicorn app.main:app --reload --port 8000
+	DEV_MODE=1 $(PY) -m uvicorn app.main:create_app --factory --reload --port 8000
 
 up:
 	docker compose up -d --build
 
 hash-password:
-	$(PY) scripts/hash_password.py
+	$(PY) -m scripts.hash_password
 
 check-public:
 	./scripts/check_public.sh

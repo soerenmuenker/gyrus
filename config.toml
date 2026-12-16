@@ -19,3 +19,8 @@ neutral_offset = 0.5
 
 [app]
 timezone = "Europe/Berlin"
+
+[widget]
+happy_min = 115
+ok_min = 85
+worried_min = 65

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gyrus</title>
+<style>
+  body { font-family: system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #fdf2f4; }
+  form { display: grid; gap: .75rem; width: min(90vw, 18rem); }
+  input, button { font: inherit; padding: .6rem; border-radius: .5rem; border: 1px solid #d9a; }
+  button { background: #e88aa0; color: #fff; border: 0; }
+  #err { color: #b00; display: none; }
+</style>
+</head>
+<body>
+<form method="post" action="/login">
+  <h1>gyrus</h1>
+  <input type="password" name="password" placeholder="Password" autofocus required>
+  <button type="submit">Log in</button>
+  <div id="err">Wrong password.</div>
+</form>
+<script>if (location.search.includes("error")) document.getElementById("err").style.display = "block";</script>
+</body>
+</html>
