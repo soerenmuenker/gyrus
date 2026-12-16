@@ -1,0 +1,28 @@
+# secrets & personal deployment
+.env
+.env.*
+!.env.example
+docker-compose.override.yml
+# personal deploy files on the Mac (.env, compose override, pi.env)
+deploy/
+# optional personal scoring overrides
+config.local.toml
+
+# personal data
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+backups/
+
+# test / tool output (may contain screenshots of real data)
+test-results/
+playwright-report/
+screenshots/
+.pytest_cache/
+__pycache__/
+.venv/
+.coverage
+htmlcov/
+.DS_Store
