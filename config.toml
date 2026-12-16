@@ -1,0 +1,21 @@
+# Generic scoring defaults. Personal overrides go in config.local.toml (gitignored).
+[exercise]
+goal_min = 30
+bonus = 0.25
+
+[scroll]
+free_min = 30
+penalty_span_min = 60
+penalty_cap = 2.0
+open_session_cap_min = 60
+dedupe_seconds = 2
+
+[brain]
+start_size = 100
+min_size = 50
+max_size = 150
+gain_factor = 3.0
+neutral_offset = 0.5
+
+[app]
+timezone = "Europe/Berlin"

@@ -1,0 +1,31 @@
+PY ?= .venv/bin/python
+-include deploy/pi.env
+
+.PHONY: venv test run up hash-password check-public deploy backup
+
+venv:
+	python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
+
+test:
+	$(PY) -m pytest
+
+run:
+	DEV_MODE=1 $(PY) -m uvicorn app.main:app --reload --port 8000
+
+up:
+	docker compose up -d --build
+
+hash-password:
+	$(PY) scripts/hash_password.py
+
+check-public:
+	./scripts/check_public.sh
+
+deploy:
+	rsync -av --chmod=F600 deploy/.env deploy/docker-compose.override.yml "$(PI_HOST)":~/gyrus/
+	ssh "$(PI_HOST)" 'cd ~/gyrus && git pull --ff-only && docker compose up -d --build'
+
+backup:
+	mkdir -p backups
+	ssh "$(PI_HOST)" 'sqlite3 ~/gyrus/data/brain.db ".backup /tmp/brain.bak"'
+	scp "$(PI_HOST)":/tmp/brain.bak backups/brain-$$(date +%F).db
