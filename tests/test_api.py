@@ -134,3 +134,13 @@ def test_widget_emoji(client, clock, size, emoji, monkeypatch):
 def test_index_served_when_logged_in(logged_in):
     r = logged_in.get("/")
     assert r.status_code == 200 and "text/html" in r.headers["content-type"]
+
+
+def test_dev_flag_only_injected_in_dev_mode(logged_in, make_client):
+    assert "window.DEV_MODE" not in logged_in.get("/").text
+    assert "window.DEV_MODE = true" in make_client(dev_mode=True).get("/").text
+
+
+def test_pwa_assets_are_public(client):
+    for p in ("/static/manifest.webmanifest", "/static/icon.svg", "/static/icon-180.png", "/static/app.js", "/static/app.css"):
+        assert client.get(p).status_code == 200, p

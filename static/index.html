@@ -1,8 +1,65 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>gyrus</title></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdf2f4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>gyrus</title>
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/icon-180.png">
+<link rel="stylesheet" href="/static/app.css">
+<!--DEV-->
+</head>
 <body>
-<p>Brain UI placeholder (Phase 4).</p>
-<form method="post" action="/logout"><button>Log out</button></form>
+<main>
+  <div class="stage">
+    <div id="brain-wrap">
+      <svg id="brain" viewBox="0 0 400 310" role="img" aria-label="Your brain">
+        <defs>
+          <path id="hemi" d="M196 52 C170 30 130 28 104 44 C76 40 48 62 44 96 C26 112 28 150 44 166 C36 192 52 222 80 228 C92 252 128 262 152 246 C172 262 192 252 196 236 Z"/>
+          <g id="gyri">
+            <path d="M70 80 C90 66 110 76 104 96 C98 114 74 112 76 132"/>
+            <path d="M120 60 C138 70 150 86 136 102 C124 116 140 130 158 124"/>
+            <path d="M60 150 C80 140 100 150 96 168 C92 184 70 186 72 204"/>
+            <path d="M120 150 C140 144 160 156 150 176 C142 192 120 190 124 210"/>
+            <path d="M100 232 C120 224 140 230 138 244"/>
+            <path d="M170 90 C178 110 168 130 180 150 C190 168 176 188 184 210"/>
+          </g>
+          <g id="cracks">
+            <path d="M92 60 L100 84 L88 104 L98 126 L84 150"/>
+            <path d="M120 200 L132 218 L122 236"/>
+          </g>
+        </defs>
+        <path class="stem" d="M186 244 L186 288 Q200 298 214 288 L214 244 Z"/>
+        <use href="#hemi" class="hemi"/>
+        <use href="#hemi" class="hemi" transform="translate(400 0) scale(-1 1)"/>
+        <use href="#gyri" class="gyri"/>
+        <use href="#gyri" class="gyri" transform="translate(400 0) scale(-1 1)"/>
+        <g id="crack-layer">
+          <use href="#cracks" class="cracks"/>
+          <use href="#cracks" class="cracks" transform="translate(400 0) scale(-1 1)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <h1 id="size">–</h1>
+  <p class="sub" id="status">&nbsp;</p>
+
+  <section class="numbers">
+    <div><span class="ico">🏃</span><b id="ex">–</b><small>min exercise</small></div>
+    <div><span class="ico">📱</span><b id="sc">–</b><small>min scrolling</small></div>
+  </section>
+
+  <section class="spark">
+    <svg id="spark" viewBox="0 0 300 70" preserveAspectRatio="none" aria-label="Last 30 days"></svg>
+    <small>last 30 days</small>
+  </section>
+
+  <form method="post" action="/logout"><button class="link">Log out</button></form>
+</main>
+<script src="/static/app.js"></script>
 </body>
 </html>

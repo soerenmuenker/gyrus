@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 from fastapi import Depends, FastAPI, Form, HTTPException, Query, Request
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from sqlmodel import Session, SQLModel, create_engine
@@ -123,7 +123,10 @@ def create_app(
     def index(request: Request):
         if not (settings.dev_mode or has_session(request)):
             return RedirectResponse("/login", status_code=303)
-        return FileResponse(STATIC / "index.html")
+        html = (STATIC / "index.html").read_text()
+        # only DEV_MODE pages get the flag that enables the ?size= override
+        flag = "<script>window.DEV_MODE = true;</script>" if settings.dev_mode else ""
+        return HTMLResponse(html.replace("<!--DEV-->", flag))
 
     # ---- ingest (bearer only) -----------------------------------------
     @app.post("/api/exercise", dependencies=[Depends(require_bearer)])
