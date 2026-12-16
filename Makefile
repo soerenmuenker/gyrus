@@ -23,6 +23,7 @@ check-public:
 
 deploy:
 	rsync -av --chmod=F600 deploy/.env deploy/docker-compose.override.yml "$(PI_HOST)":~/gyrus/
+	if [ -f deploy/config.local.toml ]; then rsync -av --chmod=F644 deploy/config.local.toml "$(PI_HOST)":~/gyrus/; fi
 	ssh "$(PI_HOST)" 'cd ~/gyrus && git pull --ff-only && docker compose up -d --build'
 
 backup:

@@ -71,3 +71,10 @@ def test_local_config_merge(tmp_path):
     assert cfg["exercise"]["goal_min"] == 45
     assert cfg["exercise"]["bonus"] == 0.25  # untouched sibling key kept
     assert cfg["brain"]["start_size"] == 100
+
+
+def test_local_config_directory_is_ignored(tmp_path):
+    # Docker creates a directory when a bind-mounted file is missing on the host
+    local = tmp_path / "config.local.toml"
+    local.mkdir()
+    assert load_config(local=local)["exercise"]["goal_min"] == 30

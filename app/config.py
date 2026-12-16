@@ -16,6 +16,7 @@ def load_config(base: Path | None = None, local: Path | None = None) -> dict:
     base = base or ROOT / "config.toml"
     local = local or ROOT / "config.local.toml"
     cfg = tomllib.loads(base.read_text())
-    if local.exists():
+    # is_file: a Docker bind mount of a missing file shows up as an empty directory
+    if local.is_file():
         cfg = _merge(cfg, tomllib.loads(local.read_text()))
     return cfg

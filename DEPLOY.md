@@ -12,7 +12,8 @@ phone ── https://<your-host> ── Cloudflare ══ tunnel ══ cloudfla
 |---|---|---|
 | Code | GitHub, pulled on the Pi with `git pull` | yes |
 | `.env` (API token, password hash, session secret) | `deploy/.env` on the Mac, copied to `~/gyrus/.env` by `make deploy` | no |
-| `docker-compose.override.yml` (adds `cloudflared`) | `deploy/` on the Mac, copied by `make deploy` | no |
+| `docker-compose.override.yml` (adds `cloudflared`, mounts `config.local.toml`) | `deploy/` on the Mac, copied by `make deploy` | no |
+| `config.local.toml` (optional scoring overrides) | `deploy/config.local.toml` on the Mac, copied by `make deploy` if present, mounted read-only into the app | no |
 | Tunnel identity and hostname: `cloudflared/` | created once on the Pi | no |
 | Database `data/brain.db` | the Pi only, never copied to it | no |
 
@@ -66,7 +67,7 @@ make check-public && git push
 make deploy
 ```
 
-`make deploy` copies `deploy/.env` and `deploy/docker-compose.override.yml` to the Pi (never `data/` or `cloudflared/`), then runs `git pull --ff-only && docker compose up -d --build` there. To restart only the app and leave the tunnel alone, run `docker compose up -d --build app` on the Pi.
+`make deploy` copies `deploy/.env`, `deploy/docker-compose.override.yml` and, if present, `deploy/config.local.toml` to the Pi (never `data/` or `cloudflared/`), then runs `git pull --ff-only && docker compose up -d --build` there. To restart only the app and leave the tunnel alone, run `docker compose up -d --build app` on the Pi. Config is read at startup, so a changed `config.local.toml` takes effect on that restart; run recompute afterwards (`POST /api/recompute`) to re-score past days with the new values.
 
 ## Verify (Phase 5 done-check)
 

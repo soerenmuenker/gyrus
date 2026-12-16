@@ -5,6 +5,11 @@
 # <TUNNEL-ID>.json) and config.yml (which holds the public hostname) live in ./cloudflared/
 # on the Pi. That folder is gitignored and as sensitive as an API key. See DEPLOY.md.
 services:
+  app:
+    volumes:
+      # Optional personal scoring overrides. `make deploy` copies deploy/config.local.toml
+      # to the Pi if it exists. Without the file the app uses config.toml defaults.
+      - ./config.local.toml:/srv/config.local.toml:ro
   cloudflared:
     image: cloudflare/cloudflared:latest
     restart: unless-stopped
