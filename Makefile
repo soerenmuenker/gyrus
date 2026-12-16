@@ -21,9 +21,11 @@ hash-password:
 check-public:
 	./scripts/check_public.sh
 
+# chmod locally and let rsync -a keep the mode: macOS's openrsync has no --chmod
 deploy:
-	rsync -av --chmod=F600 deploy/.env deploy/docker-compose.override.yml "$(PI_HOST)":~/gyrus/
-	if [ -f deploy/config.local.toml ]; then rsync -av --chmod=F644 deploy/config.local.toml "$(PI_HOST)":~/gyrus/; fi
+	chmod 600 deploy/.env deploy/docker-compose.override.yml
+	rsync -av deploy/.env deploy/docker-compose.override.yml "$(PI_HOST)":~/gyrus/
+	if [ -f deploy/config.local.toml ]; then chmod 644 deploy/config.local.toml && rsync -av deploy/config.local.toml "$(PI_HOST)":~/gyrus/; fi
 	ssh "$(PI_HOST)" 'cd ~/gyrus && git pull --ff-only && docker compose up -d --build'
 
 backup:
